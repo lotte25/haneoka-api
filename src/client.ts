@@ -1,5 +1,5 @@
 import createClient from "openapi-fetch";
-import type { paths } from "./src/generated/openapi";
+import type { paths } from "./generated/openapi";
 
 export class HaneokaClient {
 
