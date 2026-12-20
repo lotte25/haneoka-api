@@ -1,0 +1,20 @@
+{
+  "name": "haneoka-api",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun check",
+    "gen:types": "openapi-typescript -i https://docs.haneoka.org/openapi.json -o src/generated/openapi.d.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "openapi-typescript": "^7.13.0",
+    "tsup": "^9.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^6"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  }
+}
