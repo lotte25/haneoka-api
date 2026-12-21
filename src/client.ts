@@ -3,6 +3,7 @@ import type { paths } from "./generated/openapi";
 import type { HaneokaConfig, HaneokaServer, OurNotesRegion } from "./types";
 
 import { EventResource } from "./resources/event";
+import { CatalogResource } from "./resources/catalog";
 
 export class HaneokaClient {
     readonly http: Client<paths>;
@@ -11,6 +12,7 @@ export class HaneokaClient {
     readonly defaultRegion: OurNotesRegion;
 
     readonly events: EventResource;
+    readonly catalog: CatalogResource;
 
     constructor(config: HaneokaConfig = {}) {
         this.baseUrl = (config.baseUrl ?? 'https://haneoka.org').replace(/\/+$/, '');
@@ -30,5 +32,6 @@ export class HaneokaClient {
         };
 
         this.events = new EventResource(ctx);
+        this.catalog = new CatalogResource(ctx);
     }
 }
