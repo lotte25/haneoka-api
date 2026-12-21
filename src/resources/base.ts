@@ -1,26 +1,27 @@
 import type { Client } from "openapi-fetch";
 import type { paths } from "../generated/openapi";
-import type { HaneokaServer, ResourceContext } from "../types";
+import type { HaneokaServer, OurNotesRegion, ResourceContext } from "../types";
 
 type OpenAPIResult<T> = 
     | { data: T; error?: undefined; response: Response }
     | { data?: undefined; error: unknown; response: Response };
 
 export interface CallOptions {
-    server?: HaneokaServer;
     signal?: AbortSignal;
     headers?: Record<string, string>;
 }
 
 export abstract class BaseResource {
     protected readonly http: Client<paths>;
-    protected readonly defaultServer: HaneokaServer;
     protected readonly baseUrl: string;
+    protected readonly defaultServer: HaneokaServer;
+    protected readonly defaultRegion: OurNotesRegion;
 
     constructor(ctx: ResourceContext) {
         this.http = ctx.http;
-        this.defaultServer = ctx.defaultServer;
         this.baseUrl = ctx.baseUrl;
+        this.defaultServer = ctx.defaultServer;
+        this.defaultRegion = ctx.defaultRegion;
     }
 
     protected unwrap<T>(result: OpenAPIResult<T>): T {
