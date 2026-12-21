@@ -1,13 +1,6 @@
 import createClient, { type Client } from "openapi-fetch";
 import type { paths } from "./generated/openapi";
-
-export type HaneokaServer = "intl" | "jp";
-
-export interface HaneokaConfig {
-    baseUrl?: string;
-    headers?: Record<string, string>;
-    defaultServer?: HaneokaServer;
-}
+import type { HaneokaConfig, HaneokaServer } from "./types";
 
 export class HaneokaClient {
     readonly http: Client<paths>;
