@@ -9,7 +9,7 @@ export class HaneokaClient {
     readonly baseUrl: string;
     readonly defaultServer: HaneokaServer;
     readonly defaultRegion: OurNotesRegion;
-    
+
     readonly events: EventResource;
 
     constructor(config: HaneokaConfig = {}) {
@@ -22,11 +22,11 @@ export class HaneokaClient {
             headers: config.headers
         });
 
-        const ctx = { 
-            http: this.http, 
-            baseUrl: this.baseUrl, 
-            defaultServer: this.defaultServer, 
-            defaultRegion: this.defaultRegion 
+        const ctx = {
+            http: this.http,
+            baseUrl: this.baseUrl,
+            defaultServer: this.defaultServer,
+            defaultRegion: this.defaultRegion
         };
 
         this.events = new EventResource(ctx);
